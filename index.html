@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flip Card UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>FLIP CARD UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<div class="comparison">
+<section class="demo">
+<h2>BASIC FLIP CARD UI</h2>
+<article class="basic-card">
+  <img class="basic-image" src="assets/san-francisco-golden-gate.jpg" alt="Golden Gate Bridge in San Francisco">
+  <div class="basic-content">
+    <div class="location">CALIFORNIA, USA</div>
+    <div class="title-row"><h3>San Francisco</h3><button class="heart basic-heart" aria-label="Save San Francisco">♡</button></div>
+    <p class="subtitle">Premium Economy · Round Trip</p>
+    <div class="basic-stats"><div><small>Starting from</small><b>$240</b></div><div><small>Airport</small><b>SFO</b></div></div>
+    <button class="book-basic">Book Now</button>
+    <button class="details-basic">View Details&nbsp; →</button>
+  </div>
+</article>
+</section>
+
+<section class="demo">
+<h2>PREMIUM FLIP CARD UI</h2>
+<div class="flip-card" id="premiumCard">
+  <div class="flip-card-inner">
+    <article class="flip-face flip-front premium-card">
+      <div class="premium-image">
+        <img src="assets/san-francisco-golden-gate.jpg" alt="Golden Gate Bridge in San Francisco">
+        <span class="deal-badge">✈ &nbsp; BEST DEAL</span>
+      </div>
+      <div class="premium-content">
+        <div class="location">CALIFORNIA, USA</div>
+        <h3>San Francisco</h3>
+        <p class="subtitle">Premium Economy · Round Trip</p>
+        <div class="premium-stats">
+          <div class="stat"><span class="stat-icon">▣</span><span><small>Starting from</small><b>$240</b></span></div>
+          <div class="stat"><span class="stat-icon">✈</span><span><small>Airport</small><b>SFO</b></span></div>
+        </div>
+        <div class="premium-actions">
+          <button class="heart premium-heart" aria-label="Save San Francisco">♡</button>
+          <button class="book-premium" data-flip="premiumCard">Book Now</button>
+          <button class="view-premium" data-flip="premiumCard">View Details&nbsp; →</button>
+        </div>
+      </div>
+    </article>
+    <article class="flip-face flip-back premium-card">
+      <div class="back-header"><span class="location">YOUR JOURNEY</span><span class="back-pill">FLIGHT DETAILS</span></div>
+      <h3>Flight Details</h3>
+      <div class="route"><div><b>JFK</b><small>New York</small></div><span class="plane">✈</span><div><b>SFO</b><small>San Francisco</small></div></div>
+      <div class="fare"><span>Starting Price</span><b>$240</b></div>
+      <button class="confirm-book">Confirm Booking</button>
+      <button class="back-to-trip" data-flip="premiumCard">← &nbsp; Back to Trip</button>
+      <p class="back-note">Round trip · Premium Economy</p>
+    </article>
+  </div>
+</div>
+</section>
+</div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+<section class="code-grid" aria-label="Readable source code from the video">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;div class="flip-card premium-card"&gt;
+  &lt;div class="flip-card-inner"&gt;
+    &lt;div class="flip-card-front"&gt;
+      &lt;div class="premium-image"&gt;&lt;/div&gt;
+      &lt;div class="premium-content"&gt;
+        &lt;div class="button-flex"&gt;
+          &lt;button class="favorite-button"&gt;&lt;/button&gt;
+          &lt;button class="book-btn premium-button"&gt;
+            Confirm Booking
+          &lt;/button&gt;
+          &lt;button class="flip-btn premium-flip-btn"
+            data-flip="premiumCard"&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="flip-card-back"&gt;
+      &lt;button class="flip-btn premium-flip-btn"
+        data-flip="premiumCard"&gt;Back to Trip&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-card .flip-card-inner</em> {
+  background: #eeecff;
+  transform-style: preserve-3d;
+}
+
+<em>.premium-image img</em> {
+  -webkit-mask-image: url(mask-image.png);
+  mask-image: url(mask-image.png);
+}
+
+<em>.flip-card</em> { perspective: 1400px; }
+
+<em>.flip-card-front, .flip-card-back</em> {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+<em>.flip-card.is-flipped .flip-card-inner,
+.flip-card-back</em> {
+  transform: rotateY(180deg);
+}
+
+<em>.premium-button</em> {
+  background: linear-gradient(110deg,
+    #9846f7, #5226dc);
+  box-shadow: 0 8px 18px rgba(103, 56, 237, .25);
+}</code></pre></div>
+<div class="code-window js-code"><div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div><pre><code>document.querySelectorAll("[data-flip]").forEach(button =&gt; {
+  button.addEventListener("click", () =&gt; {
+    const card = document.getElementById(button.dataset.flip);
+    card.classList.toggle("is-flipped");
+  });
+});</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
